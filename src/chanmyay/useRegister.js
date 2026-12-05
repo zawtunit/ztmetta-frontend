@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { readDonors, STORAGE_KEY, validateDonor } from "./donors.js";
-import { cloud, SETTINGS_KEY, readSettings, fromRow, toRow, loadShared } from "./shared.js";
+import { cloud, administratorEmail, SETTINGS_KEY, readSettings, toRow, loadShared } from "./shared.js";
 
 export function useRegister(isTv, displayDate) {
   const [state, setState] = useState({ donors: [], settings: { eventName: "", version: 0 }, loading: true, error: "" });
@@ -93,8 +93,10 @@ export function useRegister(isTv, displayDate) {
       return "";
     } catch (error) { return `Could not save the TV heading. ${error.message}`; }
   }
-  async function signIn(email, password) {
-    const { error } = await cloud.auth.signInWithPassword({ email, password });
+  async function signIn(password) {
+    if (!cloud || !administratorEmail) return "Administrator access has not been configured yet.";
+    const { error } = await cloud.auth.signInWithPassword({ email: administratorEmail, password });
+    if (error?.code === "invalid_credentials") return "Password not recognised. Please try again.";
     return error?.message || "";
   }
   async function signOut() {

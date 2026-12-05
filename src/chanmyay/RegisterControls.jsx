@@ -2,26 +2,24 @@ import { useState } from "react";
 import { formatDate, readDonors } from "./donors.js";
 
 export function AdministratorLogin({ register }) {
-  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   return <main className="cm-app cm-login-page"><section className="cm-login-card">
     <span className="cm-eyebrow">CHANMYAY SINGAPORE</span>
-    <h1>Administrator login</h1>
+    <h1>Unlock donor form</h1>
     <p>Manage offerings and the event name shown on the TV.</p>
-    {!register.ready ? <p role="status">Checking your login…</p> : register.user ? <>
+    {!register.ready ? <p role="status">Checking access…</p> : register.user ? <>
       <p role="alert" className="cm-error">{register.authError || "This account is not the centre administrator."}</p>
       <button className="cm-button secondary" onClick={async () => { setError(await register.signOut()); }}>Sign out</button>
     </> : <form onSubmit={async (event) => {
-      event.preventDefault(); setBusy(true); setError("");
-      try { setError(await register.signIn(email.trim(), password)); }
+      event.preventDefault(); if (busy) return; setBusy(true); setError("");
+      try { setError(await register.signIn(password)); }
       catch (error) { setError(error.message); }
       finally { setBusy(false); }
     }}>
-      <label>Email<input autoComplete="username" type="email" required value={email} onChange={(event) => setEmail(event.target.value)} /></label>
-      <label>Password<input autoComplete="current-password" type="password" required value={password} onChange={(event) => setPassword(event.target.value)} /></label>
-      <button className="cm-button primary" disabled={busy}>{busy ? "Signing in…" : "Sign in"}</button>
+      <label>Administrator password<input name="administrator-password" autoComplete="current-password" type="password" autoFocus required value={password} onChange={(event) => setPassword(event.target.value)} /></label>
+      <button className="cm-button primary" disabled={busy}>{busy ? "Unlocking…" : "Unlock"}</button>
     </form>}
     {error && <p role="alert" className="cm-error">{error}</p>}
     <a className="cm-text-button" href="/chanmyay/tv">View TV display →</a>

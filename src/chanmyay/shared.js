@@ -4,6 +4,8 @@ import { cloudConfig } from "./cloud-config.js";
 const url = import.meta.env?.VITE_SUPABASE_URL || cloudConfig.url;
 const key = import.meta.env?.VITE_SUPABASE_PUBLISHABLE_KEY || cloudConfig.publishableKey;
 export const cloud = url && key ? createClient(url, key) : null;
+// Preconfigured account: visitors only enter its password.
+export const administratorEmail = import.meta.env?.VITE_SUPABASE_ADMIN_EMAIL || cloudConfig.administratorEmail || "";
 export const SETTINGS_KEY = "chanmyay.display.v1";
 export function readSettings() {
   const raw = localStorage.getItem(SETTINGS_KEY);

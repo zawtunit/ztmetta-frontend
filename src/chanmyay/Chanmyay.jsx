@@ -675,7 +675,7 @@ export default function Chanmyay() {
           </div>
           <div className="cm-top-right">
             <span className="cm-preview-badge">{mode === "shared" ? "ADMINISTRATOR" : "WORKFLOW PREVIEW"}</span>
-            {mode === "shared" && <button className="cm-button secondary" onClick={async () => { const result = await register.signOut(); if (result) setNotice(result); }}>Sign out</button>}
+            {mode === "shared" && <button className="cm-button secondary" onClick={async () => { const result = await register.signOut(); if (result) setNotice(result); }}>Lock editing</button>}
             <span className="cm-avatar">CM</span>
           </div>
         </header>
