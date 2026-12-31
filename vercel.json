@@ -1,6 +1,36 @@
 {
   "routes": [
     {
+      "src": "^/(?:index\\.html)?$",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?chanmyaysin\\.org"
+        }
+      ],
+      "dest": "/cymcs.org/index.html"
+    },
+    {
+      "src": "^/(about-2|home-2|activities|contact-2|rr|resources/dhamma-talk(?:/(?:myanmar|english))?)(?:/index\\.html|/)?$",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?chanmyaysin\\.org"
+        }
+      ],
+      "dest": "/cymcs.org/$1/index.html"
+    },
+    {
+      "src": "^/(assets/.*)$",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?chanmyaysin\\.org"
+        }
+      ],
+      "dest": "/cymcs.org/$1"
+    },
+    {
       "src": "/cymcs\\.org/?",
       "dest": "/cymcs.org/index.html"
     },
