@@ -12,3 +12,11 @@
 .dhamma-talk p{font-size:.875rem}
 @media(max-width:900px) and (min-width:601px){.dhamma-page>div[lang="my"]{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.dhamma-page>div[lang="my"]{grid-template-columns:minmax(0,1fr)}.dhamma-talk h4{min-height:0}}
+
+/* Language selection and links between Dhamma Talk pages. */
+.language-options{list-style:none;padding:0;margin:2.5rem 0}
+.language-options li{border-bottom:1px solid var(--line);padding:1.25rem 0}
+.language-options a{font-size:clamp(1.25rem,3vw,1.75rem);font-weight:600;line-height:1.9}
+.language-navigation{margin:1.5rem 0 2rem;gap:.75rem 1.5rem}
+.language-navigation a{line-height:1.9}
+.language-options [lang="my"],.language-navigation [lang="my"]{font-family:"Pyidaungsu","Myanmar Text","Noto Sans Myanmar",system-ui,sans-serif}
