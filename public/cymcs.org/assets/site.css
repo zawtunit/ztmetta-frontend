@@ -1,2 +1,22 @@
 :root{color-scheme:light;--paper:#f8f5ed;--ink:#262c26;--green:#233a2e;--gold:#f0cf95;--line:#d3d8ca}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.68 system-ui,sans-serif}main{min-height:65vh}a{color:inherit;text-underline-offset:.24em}a:focus-visible{outline:3px solid #af5724;outline-offset:4px}.wrap{width:min(70rem,calc(100% - 2.5rem));margin-inline:auto}.top .wrap{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6rem 1.5rem;padding-block:1.15rem}.brand{font:bold 1.22rem Georgia,serif;text-decoration:none}nav{display:flex;flex-wrap:wrap;gap:.25rem 1.2rem}nav a{font-weight:600;text-decoration:none}nav a[aria-current]{text-decoration:underline}.hero{background:var(--green);color:var(--paper)}.hero-inner{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,5vw,5rem);align-items:center;padding-block:clamp(3rem,8vw,6.5rem)}.hero img{display:block;width:100%;height:auto;border-radius:.3rem}.eyebrow{color:var(--gold);font-size:.875rem;text-transform:uppercase;letter-spacing:.15em;font-weight:700}.hero p:not(.eyebrow){font-size:1.12rem;max-width:34ch}h1,h2{font:400 clamp(2rem,5.1vw,4.8rem)/1.06 Georgia,serif;letter-spacing:-.04em;margin:0}h2{font-size:clamp(1.55rem,3vw,2.3rem);margin-top:1.7rem}.button{display:inline-block;background:var(--gold);color:var(--ink);font-weight:700;text-decoration:none;padding:.65rem 1rem;border-radius:.25rem}.summary,.article{padding-block:clamp(2.5rem,7vw,5.3rem)}.article{max-width:47rem}.article p{max-width:65ch}.events,.quicklinks{padding:0;list-style:none}.events li{border-top:1px solid var(--line);padding:1rem 0}.events h2{margin-top:0}.quicklinks{display:flex;flex-wrap:wrap;gap:.7rem 1.5rem}address{font-style:normal;margin-top:1.5rem}footer{border-top:1px solid var(--line);padding:1.4rem 0}.skip{position:absolute;left:-100vw}.skip:focus{left:1rem;top:.35rem;z-index:2;background:white;padding:.4rem}@media(max-width:680px){.hero-inner{grid-template-columns:1fr}h1{font-size:clamp(2.55rem,10vw,4.8rem)}}
+
+.resources-menu{position:relative}.resources-menu summary{cursor:pointer;font-weight:600}.resources-links{position:absolute;right:0;top:100%;min-width:11rem;padding:.8rem 1rem;background:var(--paper);border:1px solid var(--line);border-radius:.25rem;z-index:3;box-shadow:0 4px 12px #233a2e18}.resources-links a{display:block;white-space:nowrap}.section-label{color:var(--green);font-weight:600}.dhamma-page h1{font-size:clamp(2rem,5vw,3.5rem)}.dhamma-page [lang="my"]{font-family:"Pyidaungsu","Myanmar Text","Noto Sans Myanmar",system-ui,sans-serif;line-height:1.9}.dhamma-page .myanmar-heading{font-family:inherit;font-size:clamp(1.4rem,4vw,1.9rem);line-height:1.8;letter-spacing:normal}.dhamma-page h3{font-size:1.2rem;margin:1.5rem 0}.dhamma-talk{border-top:1px solid var(--line);padding:1.5rem 0}.dhamma-talk h4{font-size:1.125rem;line-height:1.9;margin:0 0 1rem}.video-frame{aspect-ratio:16/9;background:#18251e;border-radius:.3rem;overflow:hidden}.video-frame iframe{width:100%;height:100%;border:0;display:block}.dhamma-talk p{margin:.7rem 0 0}@media(max-width:680px){.resources-links{left:0;right:auto}}
+
+/* Compact Dhamma Talk gallery. */
+.dhamma-page.article{max-width:70rem}
+.dhamma-page>div[lang="my"]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 1.5rem}
+.dhamma-page>div[lang="my"]>h2,.dhamma-page>div[lang="my"]>h3{grid-column:1/-1}
+.dhamma-talk{min-width:0;padding:1rem 0}
+.dhamma-talk h4{min-height:3.8em;font-size:1rem}
+.dhamma-talk p{font-size:.875rem}
+@media(max-width:900px) and (min-width:601px){.dhamma-page>div[lang="my"]{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.dhamma-page>div[lang="my"]{grid-template-columns:minmax(0,1fr)}.dhamma-talk h4{min-height:0}}
+
+/* Language selection and links between Dhamma Talk pages. */
+.language-options{list-style:none;padding:0;margin:2.5rem 0}
+.language-options li{border-bottom:1px solid var(--line);padding:1.25rem 0}
+.language-options a{font-size:clamp(1.25rem,3vw,1.75rem);font-weight:600;line-height:1.9}
+.language-navigation{margin:1.5rem 0 2rem;gap:.75rem 1.5rem}
+.language-navigation a{line-height:1.9}
+.language-options [lang="my"],.language-navigation [lang="my"]{font-family:"Pyidaungsu","Myanmar Text","Noto Sans Myanmar",system-ui,sans-serif}
